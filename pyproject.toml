@@ -19,6 +19,7 @@ classifiers = [
 dependencies = [
     "numpy>=1.26",
     "torch>=2.0",
+    "cryptography>=42",
 ]
 
 [project.optional-dependencies]
