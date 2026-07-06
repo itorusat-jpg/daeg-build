@@ -10,20 +10,40 @@ import glob
 import os
 
 from setuptools import setup, find_packages
+from setuptools.command.build_py import build_py as _build_py
 from Cython.Build import cythonize
 
 CORE_MODULES = [
     f for f in glob.glob("daeg/*.py")
     if os.path.basename(f) not in ("__init__.py",)
 ]
+# module names (no .py, no dir) that get compiled -- their .py source
+# must NOT be copied into the wheel, only __init__.py and daeg.studio
+# (plain telemetry code) ship as readable Python.
+COMPILED_NAMES = {os.path.splitext(os.path.basename(f))[0] for f in CORE_MODULES}
+
+
+class build_py(_build_py):
+    """Skip .py source files that were compiled to extension modules --
+    otherwise setuptools copies BOTH the .pyd and the readable .py into
+    the wheel, defeating the whole point of compiling."""
+
+    def find_modules(self):
+        return [m for m in super().find_modules() if m[1] not in COMPILED_NAMES]
+
+    def find_package_modules(self, package, package_dir):
+        mods = super().find_package_modules(package, package_dir)
+        if package == "daeg":
+            mods = [m for m in mods if m[1] not in COMPILED_NAMES]
+        return mods
+
 
 setup(
     name="daeg",
     version="2.2.0",
     packages=find_packages(include=["daeg", "daeg.studio"]),
     py_modules=[],
-    package_data={"daeg": ["__init__.py"]},
-    include_package_data=True,
+    cmdclass={"build_py": build_py},
     ext_modules=cythonize(
         CORE_MODULES,
         compiler_directives={"language_level": "3", "embedsignature": False},
