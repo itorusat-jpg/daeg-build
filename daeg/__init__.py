@@ -12,6 +12,9 @@ Three levels, one codebase:
     Cognition — PsycheHypernetwork
 """
 
+from daeg._license import check_license_or_exit as _check_license_or_exit
+_license_info = _check_license_or_exit()
+
 from daeg.core     import DAEGOptimizer
 from daeg.hybrid   import AdamWithDAEGModulation, HybridLRScheduler
 from daeg.resonant import ResonantDAEG

@@ -49,6 +49,6 @@ setup(
         compiler_directives={"language_level": "3", "embedsignature": False},
         build_dir="build_cython",
     ),
-    install_requires=["numpy>=1.26", "torch>=2.0"],
+    install_requires=["numpy>=1.26", "torch>=2.0", "cryptography>=42"],
     zip_safe=False,
 )
