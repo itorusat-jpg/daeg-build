@@ -16,7 +16,7 @@ from datetime import date, datetime
 from cryptography.exceptions import InvalidSignature
 from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PublicKey
 
-_PUBLIC_KEY_HEX = "c2567b9d3c8df738b4d47d897e15c1429dcbe21499cb4278d17b62430005cc18"
+_PUBLIC_KEY_HEX = "e806e8b9a3ce675f8875522c89af950c3c98ace38c9c3e9d399fb03ce65a554d"
 
 
 class LicenseError(RuntimeError):
