@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "daeg"
+version = "2.2.0"
+description = "DAEG — φ-harmonic optimizer ecosystem for deep learning. Drop-in Adam replacement."
+readme = "README.md"
+requires-python = ">=3.11"
+license = {text = "Proprietary — Copyright 2026 Pavlov Kirill Leonidovich"}
+authors = [{name = "Pavlov Kirill Leonidovich", email = "itorusat@gmail.com"}]
+keywords = ["optimizer", "deep-learning", "pytorch", "phi", "daeg", "adam"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "License :: Other/Proprietary License",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+dependencies = [
+    "numpy>=1.26",
+    "torch>=2.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.2"]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["daeg*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
